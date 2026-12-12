@@ -168,7 +168,7 @@ static int mysu_patch_text_nosync(void *dst, void *src, size_t len, int flags)
     }
     pr_debug("phy addr for patch 0x%lx: 0x%lx\n", p, phy);
 
-    void *map = set_fixmap_offset(FIX_TEXT_POKE0, phy);
+    void *map = (void *)set_fixmap_offset(FIX_TEXT_POKE0, phy);
     pr_debug("fixmap addr for patch 0x%lx: 0x%lx\n", p, (unsigned long)map);
 
     ret = (int)copy_to_kernel_nofault(map, src, len);
@@ -179,7 +179,7 @@ static int mysu_patch_text_nosync(void *dst, void *src, size_t len, int flags)
         if (flags & MYSU_PATCH_TEXT_FLUSH_ICACHE)
             mysu_flush_icache((uintptr_t)dst, (uintptr_t)dst + len);
         if (flags & MYSU_PATCH_TEXT_FLUSH_DCACHE)
-            mysu_flush_dcache(dst, len);
+            mysu_flush_dcache((unsigned long)dst, len);
     }
 
 err:

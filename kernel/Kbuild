@@ -70,7 +70,9 @@ endif
 ccflags-y += -I$(srctree)/security/selinux -I$(srctree)/security/selinux/include
 ccflags-y += -I$(objtree)/security/selinux -include $(srctree)/include/uapi/asm-generic/errno.h
 
-ifeq ($(filter /%,$(src)),)
+ifdef KBUILD_EXTMOD
+MYSU_KERNEL_DIR := $(KBUILD_EXTMOD)
+else ifeq ($(filter /%,$(src)),)
 MYSU_KERNEL_DIR := $(srctree)/$(src)
 else
 MYSU_KERNEL_DIR := $(src)
@@ -78,7 +80,6 @@ endif
 
 ccflags-y += -I$(MYSU_KERNEL_DIR) -I$(MYSU_KERNEL_DIR)/include
 
-obj-$(CONFIG_MYSU) += mysu.o
 obj-$(CONFIG_MYSU) += mysu.o
 
 MDIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
