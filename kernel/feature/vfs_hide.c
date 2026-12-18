@@ -300,51 +300,16 @@ out_fput:
  * LSM inode_getattr hook — block stat() on cloaked inodes
  * ---------------------------------------------------------------------- */
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0)
-struct mnt_idmap;
-typedef int (*inode_getattr_fn)(struct mnt_idmap *idmap,
-                                const struct path *path,
-                                struct kstat *stat,
-                                u32 request_mask,
-                                unsigned int query_flags);
-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0)
-typedef int (*inode_getattr_fn)(struct user_namespace *mnt_userns,
-                                const struct path *path,
-                                struct kstat *stat,
-                                u32 request_mask,
-                                unsigned int query_flags);
-#else
-typedef int (*inode_getattr_fn)(const struct path *path,
-                                struct kstat *stat,
-                                u32 request_mask,
-                                unsigned int query_flags);
-#endif
+typedef int (*inode_getattr_fn)(const struct path *path);
 
 static inode_getattr_fn orig_inode_getattr;
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0)
-static int mysu_inode_getattr(struct mnt_idmap *idmap,
-                              const struct path *path,
-                              struct kstat *stat,
-                              u32 request_mask,
-                              unsigned int query_flags)
-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0)
-static int mysu_inode_getattr(struct user_namespace *mnt_userns,
-                              const struct path *path,
-                              struct kstat *stat,
-                              u32 request_mask,
-                              unsigned int query_flags)
-#else
-static int mysu_inode_getattr(const struct path *path,
-                              struct kstat *stat,
-                              u32 request_mask,
-                              unsigned int query_flags)
-#endif
+static int mysu_inode_getattr(const struct path *path)
 {
     if (static_branch_unlikely(&mysu_vfs_hide) && current_uid_should_hide()) {
         char *buf;
 
-       if (!dentry_leaf_may_be_cloaked(path->dentry)) {
+        if (!dentry_leaf_may_be_cloaked(path->dentry)) {
             goto call_orig;
         }
 
@@ -363,13 +328,7 @@ static int mysu_inode_getattr(const struct path *path,
 
 call_orig:
     if (orig_inode_getattr) {
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0)
-        return orig_inode_getattr(idmap, path, stat, request_mask, query_flags);
-#elif LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0)
-        return orig_inode_getattr(mnt_userns, path, stat, request_mask, query_flags);
-#else
-        return orig_inode_getattr(path, stat, request_mask, query_flags);
-#endif
+        return orig_inode_getattr(path);
     }
 
     return 0;
