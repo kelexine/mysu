@@ -2,13 +2,13 @@
 
 ## What is the relationship between MySU and KernelSU?
 
-MySU is a personal, heavily refactored, and rebranded fork of **[KernelSU](https://github.com/tiann/KernelSU)** maintained for personal use on custom Linux kernels (4.19.x, 5.10+, and 6.x). It features a streamlined userspace daemon (`mysud`), a clean `/data/adb/mysu/` directory layout with zero filesystem symlinks, and TheVoid adaptive Material 3 & Miuix manager theme.
+MySU is a personal, heavily refactored, and rebranded fork of **[KernelSU](https://github.com/tiann/KernelSU)** maintained for personal use on custom Linux kernels (4.19.x, 5.10+, 6.x.y and 7.3.y) . It features a streamlined userspace daemon (`mysud`), a clean `/data/adb/mysu/` directory layout with zero filesystem symlinks, and TheVoid adaptive Material 3 theme.
 
 All credit for the groundbreaking kernel-assisted root concept and core driver architecture goes to **weishu (tiann)** and the **KernelSU team**.
 
 ## Does MySU support my device?
 
-MySU supports devices running Android with an unlocked bootloader across both modern GKI 2.0 (Linux 5.10–6.13+) and custom/legacy non-GKI kernels (4.14.x, 4.19.x, and 5.4.x).
+MySU supports devices running Android with an unlocked bootloader across both modern GKI 2.0 (Linux 5.10–7.3.1) and custom/legacy non-GKI kernels (4.14.x, 4.19.x, and 5.4.x).
 
 You can easily check the support for your device through the MySU manager, which is available [here](https://github.com/kelexine/mysu/releases). 
 
@@ -55,7 +55,7 @@ It's the device's kernel that affects MySU's compatibility, and it has nothing t
 
 ## Can MySU support old kernels?
 
-Yes. MySU has been validated on Linux 4.14.x, 4.19.x, and 5.4.x trees as well as modern 5.10–6.13+ GKI kernels.
+Yes. MySU has been validated on Linux 4.14.x, 4.19.x, and 5.4.x trees as well as modern 5.10–7.3.1 GKI kernels.
 
 ## How to integrate MySU for an older kernel?
 
