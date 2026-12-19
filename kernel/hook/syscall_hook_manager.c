@@ -136,7 +136,13 @@ void __init mysu_syscall_hook_manager_init(void)
     mysu_register_syscall_hook(__NR_execve, mysu_hook_execve);
     mysu_register_syscall_hook(__NR_execveat, mysu_hook_execveat);
     mysu_register_syscall_hook(__NR_newfstatat, mysu_hook_newfstatat);
+#ifdef __NR_statx
+    mysu_register_syscall_hook(__NR_statx, mysu_hook_newfstatat);
+#endif
     mysu_register_syscall_hook(__NR_faccessat, mysu_hook_faccessat);
+#ifdef __NR_faccessat2
+    mysu_register_syscall_hook(__NR_faccessat2, mysu_hook_faccessat);
+#endif
 
 #ifdef CONFIG_HAVE_SYSCALL_TRACEPOINTS
     ret = register_trace_prio_sys_enter(mysu_sys_enter_handler, NULL, INT_MIN);
@@ -172,7 +178,13 @@ void __exit mysu_syscall_hook_manager_exit(void)
     mysu_unregister_syscall_hook(__NR_execve);
     mysu_unregister_syscall_hook(__NR_execveat);
     mysu_unregister_syscall_hook(__NR_newfstatat);
+#ifdef __NR_statx
+    mysu_unregister_syscall_hook(__NR_statx);
+#endif
     mysu_unregister_syscall_hook(__NR_faccessat);
+#ifdef __NR_faccessat2
+    mysu_unregister_syscall_hook(__NR_faccessat2);
+#endif
 
     mysu_syscall_hook_exit();
 
