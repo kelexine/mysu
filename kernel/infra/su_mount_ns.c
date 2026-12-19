@@ -48,6 +48,7 @@ static long mysu_sys_setns(int fd, int flags)
     PT_REGS_PARM2(&regs) = flags;
 
 #if defined(__aarch64__)
+    regs.orig_x0 = fd;
     return __arm64_sys_setns(&regs);
 #elif defined(__x86_64__)
     return __x64_sys_setns(&regs);

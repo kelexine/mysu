@@ -226,11 +226,17 @@ static long mysu_handle_execve_sucompat_common(const char __user **filename_user
     orig_regs[2] = regs->__PT_PARM3_REG;
     orig_regs[3] = regs->__PT_SYSCALL_PARM4_REG;
     orig_regs[4] = regs->__PT_PARM5_REG;
+#ifdef __aarch64__
+    u64 orig_x0 = regs->orig_x0;
+#endif
     regs->__PT_PARM5_REG = AT_EMPTY_PATH;
     regs->__PT_SYSCALL_PARM4_REG = envp;
     regs->__PT_PARM3_REG = (unsigned long)argv_user;
     regs->__PT_PARM2_REG = empty_user_path();
     regs->__PT_PARM1_REG = tmp_fd;
+#ifdef __aarch64__
+    regs->orig_x0 = tmp_fd;
+#endif
 
     ret = escape_with_root_profile();
     if (ret) {
@@ -242,6 +248,9 @@ static long mysu_handle_execve_sucompat_common(const char __user **filename_user
     if (ret < 0) {
         mysu_close_fd(tmp_fd);
         regs->__PT_PARM1_REG = orig_regs[0];
+#ifdef __aarch64__
+        regs->orig_x0 = orig_x0;
+#endif
         regs->__PT_PARM2_REG = orig_regs[1];
         regs->__PT_PARM3_REG = orig_regs[2];
         regs->__PT_SYSCALL_PARM4_REG = orig_regs[3];
